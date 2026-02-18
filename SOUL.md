@@ -1,0 +1,1 @@
+/home/martinpetrov/.clawdbot/agents/main/SOUL.md

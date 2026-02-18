@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "description": "Cross-store matching with quantity validation - BREAKING CHANGE from v1",
+  "changelog": {
+    "2.0.0": "Added quantity extraction and validation. Matches now require compatible sizes.",
+    "1.0.0": "Initial version - token similarity only"
+  },
+  
+  "token_similarity": {
+    "min_threshold": 0.4,
+    "min_common_tokens": 2
+  },
+  
+  "quantity_validation": {
+    "enabled": true,
+    "tolerance": 0.25,
+    "require_quantity_match": false,
+    "price_ratio_max": 3.0,
+    "notes": {
+      "tolerance": "25% allows 500g to match 450g but not 50ml to 700ml",
+      "require_quantity_match": "If true, products without extractable quantities won't match",
+      "price_ratio_max": "If prices differ by more than 3x AND no quantities, reject"
+    }
+  },
+  
+  "quantity_patterns": {
+    "notes": "Patterns are hardcoded in quantity_matcher.py, this is documentation only",
+    "volume": ["ml", "мл", "l", "л", "cl", "сл"],
+    "weight": ["g", "гр", "г", "kg", "кг"],
+    "count": ["бр", "бройки", "pcs", "шт"],
+    "pack_formats": ["NxMml", "NxMg"]
+  },
+  
+  "rules": {
+    "same_category_required": true,
+    "brand_boost": 0.1,
+    "quantity_match_boost": 0.15,
+    "notes": {
+      "quantity_match_boost": "Bonus when quantities match within 10%"
+    }
+  },
+  
+  "stopwords": [
+    "или", "от", "за", "в", "с", "на", "и", "по", "до",
+    "the", "a", "an", "-", "–", "различни", "видове"
+  ],
+  
+  "ignore_patterns": [
+    "от свежата витрина",
+    "от деликатесната витрина",
+    "за 1 кг",
+    "различни видове"
+  ]
+}

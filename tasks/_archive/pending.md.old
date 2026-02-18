@@ -1,0 +1,16 @@
+# Pending Tasks
+
+## High Priority
+- [ ] [infra] **Browser Access** - imoti.net/alo.bg need browser for JS-rendered prices. Options: host-side scraper, Playwright in container, or browser relay
+
+## Research
+- [ ] [research] Etsy digital products revival - regenerate lost Valentine's coloring pages
+
+## Follow-up
+- [ ] [follow-up] Polymarket consensus layer - signals detect but Kimi not generating theses
+
+## Completed
+- [x] [config] Moltbook API Key - Recovered from session history, working now
+- [x] [fix] Polymarket 2-tick confirmation - Changed to tolerate data gaps (184+ confirmed)
+- [x] [setup] BCPEA daily scraper - Cron at 07:00 UTC, 1,097 auctions tracked
+- [x] [setup] Morning Brief - Daily at 06:00 UTC with GitHub watches + ideas

@@ -1,0 +1,80 @@
+# Cookie's Overnight Work Queue
+
+## Rules
+- Max 4 tasks/night (cost control)
+- Each task must produce a file artifact
+- If stuck, document blocker, don't spin forever
+- Priority order: P1 (urgent) → P2 (important) → P3 (background)
+
+## Active Tasks
+
+### P1 - Daily Operational
+- [ ] **PromoBG Product Images Research** → **PRIORITY TONIGHT** — OFF won't cut it, need solid alternatives
+  - **Problem:** OpenFoodFacts images are inconsistent/missing for Bulgarian products
+  - **Research options:**
+    1. Retailer website scraping (Kaufland, Lidl, Billa CDN patterns)
+    2. Product image APIs (Google Shopping, Bing Visual Search, etc.)
+    3. Barcode → image services (UPCitemdb, Barcodelookup, etc.)
+    4. Bulgarian-specific product databases
+    5. Scraping retailer promo PDFs/brochures for images
+  - **⚠️ CRITICAL: Copyright/IP considerations for each option**
+    - Can we legally use these images for a price comparison site?
+    - Fair use vs commercial use implications
+    - ToS restrictions on scraping/hotlinking
+    - Safe options (open license, manufacturer-provided, etc.)
+  - **For each option:** availability, cost, quality, LEGAL RISK rating
+  - **Deliverable:** Ranked recommendations prioritizing legally-safe options
+  - Output: `projects/promobg/product-images-research.md`
+
+- [ ] **Minimax 2.5 Integration + Model Selection Research** → Debug Minimax access, create Kimi vs Minimax decision matrix
+  - Debug: Why can't we call Minimax 2.5? Check config, API endpoints, keys
+  - Research: Kimi 2.5 vs Minimax 2.5 capabilities, pricing, speed, strengths
+  - Create: Clear trigger rules - when to use Kimi vs Minimax for research tasks
+  - Output: `TOOLS.md` update + `memory/model-selection-guide.md`
+
+- [ ] **Polymarket Analysis** → Review market movements, write trend analysis to `projects/polymarket.md`
+  - Check: markets with >10% price movement in 24h
+  - Check: anomaly signals from scanner
+  - Output: 2-3 sentence summary of key shifts
+
+- [ ] **Memory Consolidation** → Scan `memory/YYYY-MM-DD.md` files, propose lessons for `MEMORY.md`
+  - Check: last 7 days of daily logs
+  - Extract: [decision], [lesson], [todo], [preference] tags
+  - Output: append proposals to `tasks/consolidation-proposals.md`
+
+### P2 - Project Health
+- [ ] **Real Estate Site Debugging** → Fix remaining issues from today's QA session
+  - Project: `/host-workspace/real-estate-price-matching/`
+  - Live: https://martinpetrov8.github.io/real-estate-price-matching/
+  - Known issues: filter bugs, matching algorithm accuracy, data quality
+  - Output: fixes pushed to repo, verified on live site
+
+- [ ] **Real Estate SEO Site** → Create SEO-optimized version of real estate auction project
+  - Current: https://martinpetrov8.github.io/real-estate-price-matching/
+  - Tasks: meta tags, structured data, semantic HTML, sitemap, robots.txt
+  - Research: Bulgarian real estate SEO keywords
+  - Output: SEO improvements pushed to repo OR separate landing page draft
+
+- [ ] **Real Estate Blog/Content** → Plan blog/content strategy for SEO traffic
+  - Research: what people search for (КЧСИ, auction buying guide, price trends)
+  - Draft: 2-3 blog post outlines targeting high-intent keywords
+  - Output: `projects/real-estate/seo-content-plan.md`
+
+- [ ] **Project Scan** → Check `projects/*/` for stalled items
+  - Find: projects with no LOG.md entry in 48h
+  - Find: PLAN.md with no progress in 7 days
+  - Output: append to `tasks/project-health-alerts.md`
+
+- [ ] **GitHub Watch Summary** → Summarize watched repos for releases/changes
+  - Check: repos in `memory/github-watches.md`
+  - Flag: new releases, breaking changes
+  - Output: append to `memory/github-digest.md`
+
+### P3 - Background (Only if P1/P2 complete)
+- [ ] **Web Research Queue** → Process any pending research tasks from `tasks/pending.md`
+
+## Completed (Last 7 Days)
+<!-- Append completed tasks here with date -->
+
+## Blockers
+<!-- Document anything preventing task completion -->

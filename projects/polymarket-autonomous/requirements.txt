@@ -1,0 +1,15 @@
+# Polymarket trading
+py-clob-client>=0.1.0
+
+# HTTP requests
+requests>=2.28.0
+httpx>=0.24.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Data handling
+pandas>=2.0.0
+
+# Async support
+aiohttp>=3.8.0

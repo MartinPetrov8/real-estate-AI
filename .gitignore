@@ -1,0 +1,107 @@
+# ── Databases (backed up separately to Google Drive) ──
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.sql-journal
+
+# ── Large binary files ──
+*.zip
+*.tar.gz
+*.tar
+*.rar
+*.7z
+*.xz
+
+# ── Model files ──
+*.pkl
+*.pt
+*.pth
+*.h5
+*.safetensors
+*.gguf
+*.onnx
+
+# ── Node/Python cache ──
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+pip-log.txt
+*.egg-info/
+
+# ── Logs & temp ──
+*.log
+logs/
+tmp/
+temp/
+.cache/
+
+# ── OS files ──
+.DS_Store
+Thumbs.db
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Credentials (NEVER commit) ──
+.env
+*.pem
+*.key
+.google-tokens.json
+credentials.json
+.config/
+
+# ── Backup metadata ──
+.backup.log
+.backup.log.old
+
+# ── Antfarm build artifacts ──
+antfarm/dist/
+antfarm/node_modules/
+antfarm/assets/
+antfarm/landing/
+
+# ── Heavy project data (code is tracked, data isn't) ──
+promo_products_bg/data/
+promo_products_bg/output/
+promo_products_bg/docs/
+promo_products_bg/services/node_modules/
+projects/visa-checklist/
+
+# ── Media (inbound attachments, large) ──
+media/
+
+# ── Temp PDF ──
+debitnote.pdf
+
+# ── Project data directories (code tracked, data not) ──
+polymarket-bot/data/
+skills/last30days/assets/
+etsy-mockups/
+etsy/
+real-estate-price-matching/
+
+# ── Nested git repos (have their own repos or aren't ours to back up) ──
+antfarm/
+polymarket-bot/
+visa-validator/
+projects/flight-tracker/
+projects/visa-checklist/
+skills/last30days/
+
+# ── Browser binaries & caches ──
+.playwright-browsers/
+.browsers/
+.local/
+.model-cache/
+.trash/
+
+# ── PromoBG (heavy — 13K+ files, backed up in its own repo if needed) ──
+promo_products_bg/

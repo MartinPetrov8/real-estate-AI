@@ -1,0 +1,4 @@
+#!/bin/bash
+export PATH="/home/martinpetrov/.bun/bin:$PATH"
+export HOME="/home/martinpetrov"
+/home/martinpetrov/.bun/bin/qmd "$@"

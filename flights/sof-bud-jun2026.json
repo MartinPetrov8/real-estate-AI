@@ -1,0 +1,163 @@
+{
+  "route": {
+    "from": "SOF",
+    "to": "BUD",
+    "departure": "2026-06-11",
+    "return": "2026-06-16"
+  },
+  "tracking": {
+    "baseline": 198,
+    "alertThreshold": 0.15,
+    "created": "2026-01-28T12:01:00Z"
+  },
+  "history": [
+    {
+      "date": "2026-01-28",
+      "lowestPrice": 198,
+      "airline": "LOT",
+      "source": "Google Flights"
+    },
+    {
+      "date": "2026-01-28",
+      "time": "14:30:00Z",
+      "lowestPrice": 198,
+      "airline": "LOT",
+      "source": "Google Flights",
+      "note": "Automated price check - price unchanged from baseline"
+    },
+    {
+      "date": "2025-01-28",
+      "time": "20:00:00Z",
+      "lowestPrice": 198,
+      "airline": "LOT",
+      "source": "Google Flights",
+      "note": "Subagent automated price check - price stable at baseline, no alert needed"
+    },
+    {
+      "date": "2026-01-30",
+      "time": "06:00:00Z",
+      "lowestPrice": 198,
+      "airline": "LOT",
+      "source": "Google Flights",
+      "note": "Automated cron price check - price stable at \u20ac198 baseline, no alert needed"
+    },
+    {
+      "date": "2026-01-31",
+      "time": "06:00:00Z",
+      "lowestPrice": 168,
+      "airline": "Air Serbia",
+      "source": "Google Flights",
+      "note": "\ud83d\udea8 ALERT: Price dropped to \u20ac168 (-15.15% from \u20ac198 baseline). Significant decrease!",
+      "skyscannerNote": "Skyscanner unavailable due to captcha block"
+    },
+    {
+      "date": "2026-01-31",
+      "time": "06:20:16Z",
+      "lowestPrice": 191,
+      "airline": "Air Serbia",
+      "source": "Google Flights",
+      "note": "Subagent manual check: Price increased to \u20ac191 (-3.54% from \u20ac198 baseline), still within 15% threshold, no alert needed",
+      "skyscannerNote": "Skyscanner unavailable due to captcha block",
+      "priceDetails": {
+        "googleFlights": {
+          "cheapest": 191,
+          "topOptions": [
+            222,
+            224,
+            227,
+            265,
+            332
+          ],
+          "airlines": [
+            "Air Serbia",
+            "LOT",
+            "Austrian",
+            "Lufthansa",
+            "Turkish Airlines",
+            "Ryanair"
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-02-01",
+      "time": "06:01:00Z",
+      "status": "failed",
+      "note": "\u274c AUTOMATED CHECK FAILED: Browser automation unavailable, web scraping blocked by booking sites",
+      "recommendation": "Manual check needed or browser automation setup required for reliable price monitoring",
+      "lastKnownPrice": 191,
+      "lastKnownSource": "Google Flights (2026-01-31)"
+    },
+    {
+      "date": "2026-02-02",
+      "time": "06:00:49Z",
+      "status": "failed",
+      "note": "\u274c AUTOMATED CHECK FAILED: All sources unavailable - Skyscanner blocked by captcha, Kiwi.com loading issues, browser automation down",
+      "skyscannerStatus": "blocked_captcha",
+      "kiwiStatus": "loading_page_no_prices",
+      "googleFlightsStatus": "general_page_no_specific_prices",
+      "lastKnownPrice": 191,
+      "lastKnownSource": "Google Flights (2026-01-31)",
+      "recommendation": "Flight price monitoring requires browser automation or manual checks"
+    },
+    {
+      "date": "2026-02-03",
+      "time": "06:01:00Z",
+      "status": "failed",
+      "note": "\u274c AUTOMATED CHECK FAILED: Browser automation unavailable, Skyscanner/Kiwi.com return JS-only pages with no price data, Brave Search API at monthly limit",
+      "skyscannerStatus": "js_rendered_no_prices",
+      "kiwiStatus": "js_rendered_no_prices",
+      "searchApiStatus": "usage_limit_exceeded",
+      "lastKnownPrice": 191,
+      "lastKnownSource": "Google Flights (2026-01-31)",
+      "recommendation": "Manual check needed via Google Flights, Skyscanner, or Kiwi.com directly"
+    },
+    {
+      "date": "2026-02-06",
+      "time": "06:00:00Z",
+      "status": "failed",
+      "note": "\u274c AUTOMATED CHECK FAILED: All flight data sources blocked",
+      "skyscannerStatus": "blocked_captcha",
+      "kiwiStatus": "blocked_cloudflare_403",
+      "browserStatus": "unavailable_sandbox",
+      "searchApiStatus": "usage_limit_exceeded",
+      "lastKnownPrice": 191,
+      "lastKnownSource": "Google Flights (2026-01-31)",
+      "recommendation": "Manual check needed - all automated sources unavailable"
+    },
+    {
+      "date": "2026-02-06",
+      "time": "15:15:51Z",
+      "source": "Google Flights (HTTP Fetch)",
+      "status": "failed",
+      "note": "Check failed: No prices extracted from HTML",
+      "lastKnownPrice": null
+    },
+    {
+      "date": "2026-02-07",
+      "time": "06:00:00Z",
+      "status": "failed",
+      "note": "❌ AUTOMATED CHECK FAILED: All sources blocked",
+      "skyscannerStatus": "js_rendered_no_prices_in_html",
+      "kiwiStatus": "blocked_cloudflare_403",
+      "browserStatus": "unavailable_sandbox",
+      "searchApiStatus": "usage_limit_exceeded",
+      "lastKnownPrice": 191,
+      "lastKnownSource": "Google Flights (2026-01-31)",
+      "recommendation": "Manual check needed via Google Flights, Skyscanner, or Kiwi.com directly"
+    },
+    {
+      "date": "2026-02-08",
+      "time": "06:00:00Z",
+      "status": "failed",
+      "note": "❌ AUTOMATED CHECK FAILED: All sources blocked",
+      "skyscannerStatus": "blocked_captcha",
+      "kiwiStatus": "blocked_cloudflare_403",
+      "browserStatus": "unavailable_sandbox",
+      "searchApiStatus": "usage_limit_exceeded",
+      "lastKnownPrice": 191,
+      "lastKnownSource": "Google Flights (2026-01-31)",
+      "recommendation": "Manual check needed via Google Flights, Skyscanner, or Kiwi.com directly"
+    }
+  ]
+}

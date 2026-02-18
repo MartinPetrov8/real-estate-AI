@@ -1,0 +1,25 @@
+{
+  "subscriptions": {
+    "anthropic_pro_max": {
+      "provider": "anthropic",
+      "plan": "Pro Max",
+      "monthly_cost_usd": 200,
+      "note": "Temporarily $200 (was $100), until Mac Studio arrives (~March 2026)"
+    }
+  },
+  "pricing": {
+    "anthropic/claude-opus-4-6": { "input": 15.0, "output": 75.0, "cache_read": 1.5 },
+    "anthropic/claude-sonnet-4-5": { "input": 3.0, "output": 15.0, "cache_read": 0.3 },
+    "anthropic/claude-haiku-3.5": { "input": 0.80, "output": 4.0, "cache_read": 0.08 },
+    "openrouter/google/gemini-2.5-pro-preview": { "input": 1.25, "output": 10.0 },
+    "openrouter/moonshotai/kimi-k2.5": { "input": 0.45, "output": 2.25 },
+    "nvidia/moonshotai/kimi-k2.5": { "input": 0.0, "output": 0.0 },
+    "openrouter/minimax/minimax-m2.5": { "input": 0.30, "output": 1.20 },
+    "openai/gpt-4o": { "input": 2.50, "output": 10.0 },
+    "openai/gpt-4o-mini": { "input": 0.15, "output": 0.60 },
+    "deepseek/deepseek-r1": { "input": 0.55, "output": 2.19 },
+    "xai/grok-3": { "input": 3.0, "output": 15.0 }
+  },
+  "log_dir": "/home/node/.openclaw/workspace/projects/usage-tracker/logs",
+  "gateway_log_pattern": "/tmp/openclaw/openclaw-*.log"
+}

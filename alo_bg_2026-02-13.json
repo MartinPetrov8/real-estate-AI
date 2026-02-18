@@ -1,0 +1,19 @@
+{
+  "date": "2026-02-13",
+  "source": "alo.bg",
+  "city_filter": "Sofia",
+  "total_listings": 1,
+  "note": "alo.bg city=1 filter returns mixed cities. Only 1 clear Sofia listing found in top results.",
+  "listings": [
+    {
+      "id": "10916797",
+      "title": "Четиристаен апартамент в жк. Студентски град",
+      "price_eur": 375900,
+      "price_bgn": 735196.50,
+      "location": "Студентски Град, София",
+      "url": "https://www.alo.bg/chetiristaen-apartament-v-jk-studentski-grad-857-24877-10916797",
+      "source": "alo.bg",
+      "scraped_at": "2026-02-13T14:33:00Z"
+    }
+  ]
+}

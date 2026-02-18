@@ -1,0 +1,43 @@
+{
+  "date": "2026-02-12",
+  "started_at": "2026-02-12T23:03:30Z",
+  "completed_at": "2026-02-12T23:05:00Z",
+  "status": "completed_with_issues",
+  "tasks_spawned": 4,
+  "tasks_completed": 0,
+  "tasks_blocked": 4,
+  "agents": [
+    {
+      "name": "polymarket-analysis",
+      "sessionKey": "agent:main:subagent:014bdc1b-c338-403b-9b48-33ac980f0ee5",
+      "status": "blocked",
+      "reason": "No output, 0s runtime - sub-agent failed to execute",
+      "output_file": "projects/polymarket.md"
+    },
+    {
+      "name": "memory-consolidation",
+      "sessionKey": "agent:main:subagent:07448046-5b3a-4025-a5f2-1fd98d3c5d83",
+      "status": "blocked",
+      "reason": "No output, 0s runtime - sub-agent failed to execute",
+      "output_file": "tasks/consolidation-proposals.md"
+    },
+    {
+      "name": "project-scan",
+      "sessionKey": "agent:main:subagent:5a0b054f-b0e2-4ee4-8552-68cfebfb15de",
+      "status": "blocked",
+      "reason": "No output, 0s runtime - sub-agent failed to execute",
+      "output_file": "tasks/project-health-alerts.md"
+    },
+    {
+      "name": "github-watch",
+      "sessionKey": "agent:main:subagent:a426f796-6172-4530-8bfa-2053cf1fe80b",
+      "status": "blocked",
+      "reason": "No output, 0s runtime - sub-agent failed to execute",
+      "output_file": "memory/github-digest.md"
+    }
+  ],
+  "summaries": [],
+  "blockers": [
+    "All sub-agents returned 0s runtime with no output - possible sessions_spawn issue or model availability problem"
+  ]
+}

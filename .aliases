@@ -1,0 +1,39 @@
+# Shell Aliases for Common Commands
+# Source this file with: . ./.aliases
+
+# Navigation and listing
+alias ll='ls -la'
+alias la='ls -A'  
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# Memory management shortcuts  
+alias today='date +%Y-%m-%d'
+alias memlog='ls -la memory/'
+
+# Git shortcuts (if available)
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+
+# Docker shortcuts (commonly used in setup)
+alias dps='docker ps'
+alias dlogs='docker logs'
+
+# Memory search helpers
+alias memsearch='grep -r'
+alias memfind='find memory/ -name "*.md" -exec grep -l'
+
+# Quick notes (create today's memory file if it doesn't exist)
+alias quicknote='echo "$(date +"%H:%M") - " >> memory/$(date +%Y-%m-%d).md && echo "Note added to today'\''s memory file"'
+
+# Timestamped memory entries with tags
+alias mem='scripts/timestamp-memory.sh'
+alias memdec='scripts/timestamp-memory.sh "$1" decision'
+alias memles='scripts/timestamp-memory.sh "$1" lesson'
+alias memtodo='scripts/timestamp-memory.sh "$1" todo'
+alias memnote='scripts/timestamp-memory.sh "$1" note'
+
+echo "🍪 Shell aliases loaded! Use 'll', 'memlog', 'quicknote' and more."

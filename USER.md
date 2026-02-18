@@ -35,6 +35,11 @@
 
 **Maniacal focus: Create and automate income streams with AI.**
 
+## Identity / Growth Focus
+- Deeply invested in mastering **agentic project management** — how to design, orchestrate, and QA multi-agent systems that deliver end-to-end working products
+- Not interested in surface-level AI hype — wants frameworks from proven builders who've shipped real systems
+- Views this as a core competitive advantage: knowing how to unlock agent power and handle the compounding 10% of sloppy execution that kills production
+
 This is THE priority. Everything else is secondary. Build systems that generate revenue autonomously — side hustles, SaaS, trading bots, automation agencies, whatever works. Make it happen.
 
 ## Communication

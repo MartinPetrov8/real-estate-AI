@@ -1,223 +1,137 @@
-# 🚨 Project Health Alerts
-
-*Generated: Sun 2026-02-15 23:00 UTC*
-
----
-
-*Generated: Tue 2026-02-17 23:03 UTC*
+# Project Health Alerts
+**Scan Date:** 2026-02-18 23:09 UTC  
+**Scan Type:** Automated health check  
+**Total Projects Scanned:** 9
 
 ---
 
-## Critical Stalls
+## 🚨 CRITICAL STALLS (No activity >7 days)
 
-### 🔴 polymarket-bot
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | Last entry: 2026-02-08 (7 days ago) |
-| PLAN.md progress in 7d | ❌ FAIL | Last modified: 2026-02-02 (13 days ago) |
+### real-estate (16 days stale)
+- **Last Activity:** 2026-02-02 08:39 UTC
+- **Files:** LOG.md (17 days), PLAN.md (17 days), STATUS.md
+- **Status:** CRITICAL - No activity for over 2 weeks
+- **Action Required:** Review project status or archive
 
-**Context:** Last scan was 2026-02-08 14:10 UTC. CRON may have stopped or Brave API quota issues blocking scans. Plan was to implement Google Trends integration (Phase 1) and Reddit integration (Phase 2).
+### flight-tracker (10 days stale)
+- **Last Activity:** 2026-02-08 12:40 UTC (check_flights.py)
+- **Files:** PLAN.md (10 days old), no LOG.md
+- **Status:** CRITICAL - Stale planning docs
+- **Action Required:** Update PLAN.md or mark as paused
 
-**Blockers:**
-- Brave API quota exceeded (as noted in last log entry)
-- Cron job may have stopped or schedule changed
+### cookie-overnight-work (8 days stale)
+- **Last Activity:** 2026-02-10 10:38 UTC (README.md)
+- **Files:** No LOG.md, no PLAN.md
+- **Status:** CRITICAL - Missing tracking files
+- **Action Required:** Create LOG.md/PLAN.md or archive
 
-**Next Action:** Check CRON status for polymarket scanner
-
----
-
-## Warning Stalls
-
-### 🟡 pre-compaction-flush
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ⚠️ N/A | No LOG.md found |
-| PLAN.md progress in 7d | ❌ FAIL | Last modified: 2026-02-06 (9 days ago) |
-
-**Context:** Project marked as "Complete" in PLAN.md (all phases done). May be intentionally dormant. Heartbeat integration was added but may need verification.
-
-**Next Action:** Verify if project is truly complete or needs ongoing maintenance
+### dummyvisaticket (8 days stale)
+- **Last Activity:** 2026-02-10 12:27 UTC
+- **Files:** Only SEO HTML files, no LOG.md/PLAN.md
+- **Status:** CRITICAL - Missing tracking files
+- **Action Required:** Establish project structure or archive
 
 ---
 
-### 🟡 real-estate-price-matching
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ⚠️ N/A | No LOG.md found |
-| PLAN.md progress in 7d | ❌ FAIL | Last modified: 2026-02-06 (9 days ago) |
+## ⚠️ WARNING STALLS (Activity 3-7 days old)
 
-**Context:** Phase 1 (КЧСИ Full Scrape) still pending. No progress on detail page fetching or SQLite storage. Browser access issue remains unresolved (OpenClaw browser not available in sandbox).
+### polymarket-autonomous (4 days stale)
+- **Last Activity:** 2026-02-14 20:53 UTC (requirements.txt)
+- **Files:** IMPLEMENTATION_PLAN.md, TRADING_PLAN.md (no timestamps checked)
+- **Status:** WARNING - No recent commits, but has planning docs
+- **Action Required:** Check if blocked or in progress
 
-**Blockers:**
-- Browser automation unavailable in sandbox
-- Need Playwright/Puppeteer setup or API proxy on host
-
-**Next Action:** Decision needed on browser automation approach
+### cron-audit (2 days stale)
+- **Last Activity:** 2026-02-16 07:29 UTC (README.md)
+- **Files:** No LOG.md, no PLAN.md
+- **Status:** WARNING - Recent activity but missing tracking
+- **Action Required:** Add LOG.md to track progress
 
 ---
 
-## Healthy Projects
+## ✅ HEALTHY PROJECTS (Activity <48h)
 
-### 🟢 .openclaw/workspace/PLAN.md
-- Last modified: 2026-02-10 (5 days ago) - within 7 day threshold
+### usage-tracker
+- **Last Activity:** 2026-02-18 21:56 UTC (today)
+- **Status:** ACTIVE - Recent data logs
+
+### visa-checklist
+- **Last Activity:** 2026-02-18 19:19 UTC (today)
+- **Status:** ACTIVE - Recent development
+
+### voice-ai
+- **Last Activity:** 2026-02-18 11:44 UTC (today)
+- **Status:** ACTIVE - Recent documentation updates
+
+---
+
+## 🚫 BLOCKED TASKS
+
+### browser-scraper-access
+- **Project:** promobg (not in main projects/)
+- **Priority:** HIGH
+- **Created:** 2026-02-16
+- **Blocker:** Browser access needed for JS-rendered prices (imoti.net/alo.bg)
+- **Options:** Host-side scraper, Playwright in container, or Browser relay
+- **Action Required:** Decide on browser scraping approach
 
 ---
 
 ## Summary Statistics
 
-| Metric | Count |
-|--------|-------|
-| Total Projects Scanned | 5 |
-| Critical Stalls | 1 |
-| Warning Stalls | 2 |
-| Healthy | 1 |
-| No LOG.md (new projects) | 2 |
+| Status | Count | Projects |
+|--------|-------|----------|
+| 🚨 **Critical Stall** | 4 | real-estate, flight-tracker, cookie-overnight-work, dummyvisaticket |
+| ⚠️ **Warning Stall** | 2 | polymarket-autonomous, cron-audit |
+| ✅ **Healthy** | 3 | usage-tracker, visa-checklist, voice-ai |
+| 🚫 **Blocked Tasks** | 1 | browser-scraper-access (promobg) |
+
+**Total:** 9 projects scanned
 
 ---
 
-## Recommended Actions (Priority Order)
+## Key Findings
 
-1. **Check polymarket-bot CRON** - Scanner may be down, verify schedule and API quota
-2. **Review pre-compaction-flush** - Confirm if complete or needs maintenance
-3. **Decide on real-estate-price-matching** - Solve browser access or park project
+### Missing Documentation
+**6 of 9 projects** lack LOG.md files:
+- cookie-overnight-work
+- cron-audit
+- dummyvisaticket
+- polymarket-autonomous
+- usage-tracker
+- visa-checklist
+- voice-ai
 
----
+**7 of 9 projects** lack PLAN.md files:
+- cookie-overnight-work
+- cron-audit
+- dummyvisaticket
+- polymarket-autonomous
+- usage-tracker
+- visa-checklist
+- voice-ai
 
-# Feb 17 Scan Results
+### Recommendations
 
-## Critical Stalls
+1. **Immediate Action Required (Critical Stalls):**
+   - **real-estate**: 16 days stale - Review or archive
+   - **flight-tracker**: 10 days stale - Update PLAN.md or pause
+   - **cookie-overnight-work**: 8 days stale - Add tracking or archive
+   - **dummyvisaticket**: 8 days stale - Establish structure or archive
 
-### 🔴 voice-ai
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ✅ PASS | Last modified: Feb 17 (today) |
+2. **Monitor Closely (Warning Stalls):**
+   - **polymarket-autonomous**: Check if blocked or ongoing
+   - **cron-audit**: Add LOG.md for tracking
 
-**Context:** Active research project in voice-ai/docs/. Has detailed research docs but no activity log.
+3. **Process Improvements:**
+   - Enforce LOG.md creation for active projects
+   - Require PLAN.md for multi-step projects
+   - Weekly review of projects >7 days without activity
+   - Archive completed/abandoned projects promptly
 
-**Next Action:** Create LOG.md and start logging progress
-
-### 🔴 flight-tracker
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ❌ FAIL | Last modified: Feb 8 (9 days ago) |
-
-**Context:** Project to track flight prices. Timeline was Feb 8-12 but no recent activity.
-
-**Next Action:** Review and complete or archive
-
-### 🔴 polymarket-autonomous
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ⚠️ N/A | No PLAN.md found |
-
-**Context:** No LOG.md or PLAN.md found. Unknown project status.
-
-**Next Action:** Verify project status or remove if obsolete
-
-### 🔴 cookie-overnight-work
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ⚠️ N/A | No PLAN.md found |
-
-**Context:** No documentation found. Unknown project status.
-
-**Next Action:** Verify project status or remove if obsolete
-
-### 🔴 cron-audit
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ⚠️ N/A | No PLAN.md found |
-
-**Context:** No documentation found. Unknown project status.
-
-**Next Action:** Verify project status or remove if obsolete
-
-### 🔴 dummyvisaticket
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ⚠️ N/A | No PLAN.md found |
-
-**Context:** No documentation found. Unknown project status.
-
-**Next Action:** Verify project status or remove if obsolete
-
-### 🔴 promobg
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ⚠️ N/A | No PLAN.md found |
-
-**Context:** No documentation found. Unknown project status.
-
-**Next Action:** Verify project status or remove if obsolete
+4. **Blocked Task Resolution:**
+   - **browser-scraper-access**: Needs decision on browser access method for promobg project
 
 ---
 
-## Warning Stalls
-
-### 🟡 real-estate
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | Last entry: Feb 1 (16 days ago) |
-| PLAN.md progress in 7d | ❌ FAIL | Last modified: Feb 1 (16 days ago) |
-
-**Context:** Both LOG.md and PLAN.md stale. Project had active development Feb 1 but no recent activity.
-
-**Next Action:** Resume or archive project
-
-### 🟡 promo_products
-| Check | Status | Details |
-|-------|--------|---------|
-| LOG.md entry in 48h | ❌ FAIL | No LOG.md file exists |
-| PLAN.md progress in 7d | ✅ PASS | Last modified: Feb 12-13 (within 7 days) |
-
-**Context:** Has active PLAN.md (Feb 12/13) but no LOG.md for tracking progress.
-
-**Next Action:** Create LOG.md and start logging progress
-
----
-
-## Healthy Projects
-
-### 🟢 voice-ai/docs/PLAN.md
-- Last modified: Feb 17 (today) - within 7 day threshold
-
-### 🟢 promo_products/repo/PLAN.md
-- Last modified: Feb 13 (4 days ago) - within 7 day threshold
-
----
-
-## Tasks In-Progress Check
-
-| Directory | Status |
-|-----------|--------|
-| tasks/in-progress/ | ✅ Empty - No stalled tasks |
-
----
-
-## Summary Statistics (Feb 17)
-
-| Metric | Count |
-|--------|-------|
-| Total Projects Scanned | 9 |
-| Critical Stalls | 7 |
-| Warning Stalls | 2 |
-| Healthy | 2 |
-| No LOG.md | 8 |
-| No PLAN.md | 5 |
-
----
-
-## Recommended Actions (Feb 17)
-
-1. **Create LOG.md for active projects** - 8 of 9 projects lack activity logging
-2. **Review flight-tracker** - Stale PLAN.md since Feb 8, timeline was Feb 8-12
-3. **Verify or remove obsolete projects** - cookie-overnight-work, cron-audit, dummyvisaticket, promobg, polymarket-autonomous have no documentation
-4. **Resume real-estate** - Both LOG and PLAN stale since Feb 1
-5. **Archive completed projects** - If projects are done, move to archive rather than leaving stale
+**Next Scan:** Recommended within 48-72 hours to track critical stalls

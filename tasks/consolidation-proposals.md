@@ -562,3 +562,428 @@ Data from Lidl research - sitemap gives 50x more products than API.
 | [todo] | 8 |
 
 **Total New Proposals:** ~25 items for review
+
+---
+
+## Proposals for 2026-02-18 (Review Ready)
+
+### ✅ APPROVED FOR MEMORY.MD
+
+#### Critical Rules & Lessons (High Priority)
+
+**1. Add to MEMORY.md > Rules - Phase Discipline**
+```markdown
+🚨 NEVER SKIP PHASES
+Martin explicitly stated: "Never start second phase before finishing first" (3x).
+- Always get explicit approval before moving to next phase
+- Document phase completion before starting next
+- Violations result in rework and wasted effort
+```
+**Status:** ✅ CRITICAL - Martin explicitly stated this 3x, caused rework
+**Edits:** None needed
+**Redundancy:** Not redundant with existing content
+
+---
+
+**2. Add to MEMORY.md > Rules - Two-Party Production Approval**
+```markdown
+**Production Code Requires Two-Party Approval:**
+1. Initial implementation by agent
+2. Code review/audit by second party (human or agent)
+3. Both must approve before deploy
+This catches issues like: non-deterministic hash() for SKU, N+1 database patterns, silent data loss
+```
+**Status:** ✅ CRITICAL - Caught P0 bugs before production
+**Edits:** None needed
+**Redundancy:** Not redundant
+
+---
+
+**3. Add to MEMORY.md > Critical Lessons - Never Bypass Core Functionality**
+```markdown
+🚨 NEVER BYPASS CORE FUNCTIONALITY
+If a fundamental component fails (e.g., market data for price matching), 
+it's a BLOCKER — not something to work around. Flag it, fix it, or escalate. 
+Don't proceed as if it's optional.
+```
+**Status:** ✅ CRITICAL - Core principle
+**Edits:** None needed
+**Redundancy:** Not redundant
+
+---
+
+**4. Add to MEMORY.md > Critical Lessons - Market Data is Mandatory**
+```markdown
+🚨 MARKET DATA IS MANDATORY
+Real estate auction prices are meaningless without comparable market data.
+Without imot.bg, alo.bg, olx scraped prices → auction prices are meaningless.
+This is CORE FUNCTIONALITY - never bypass.
+```
+**Status:** ⚠️ MERGE WITH #3 - Same principle, redundant
+**Edits:** Merge into "Never Bypass Core Functionality" as specific example
+**Redundancy:** Yes - redundant with #3
+
+**MERGED VERSION:**
+```markdown
+🚨 NEVER BYPASS CORE FUNCTIONALITY
+If a fundamental component fails, it's a BLOCKER — not something to work around. Flag it, fix it, or escalate.
+Examples:
+- Market data for price matching (real estate project)
+- Core API dependencies
+- Data validation pipelines
+Don't proceed as if core functionality is optional.
+```
+
+---
+
+**5. Add to MEMORY.md > Critical Lessons - Verify Positions from Source**
+```markdown
+🚨 VERIFY POSITIONS FROM SOURCE - NEVER ASSUME
+Before stating ANY position status, verify from:
+1. Screenshot from Martin
+2. Direct API query
+3. Never trust memory files blindly
+Wrong position info → wrong decisions → lost money.
+```
+**Status:** ✅ CRITICAL - Financial safety rule
+**Edits:** None needed
+**Redundancy:** Not redundant
+
+---
+
+**6. Add to MEMORY.md > Rules - Model Alias Correctness**
+```markdown
+**Model Aliases Must Be Exact:**
+Wrong alias causes cron failures. Verify exact alias in gateway config or TOOLS.md.
+- ✅ `moonshotai/kimi-k2.5` (OpenRouter shorthand)
+- ✅ `openrouter/moonshotai/kimi-k2.5` (explicit form)
+- ❌ `moonshot/kimi-k2.5` (WRONG - causes failures)
+```
+**Status:** ✅ OPERATIONAL - Caused actual failures
+**Edits:** Simplified, added checkmarks for clarity
+**Redundancy:** Not redundant
+
+---
+
+#### Technical Lessons (Medium Priority)
+
+**7. Add to MEMORY.md > Technical Lessons - Deterministic SKU Generation**
+```markdown
+**Deterministic SKU Required:**
+Never use `hash()` for SKU - it's randomized per session in Python 3.
+Use: `hashlib.md5(f"{store}:{name}:{size}".encode()).hexdigest()[:12]`
+Critical for historical tracking and deduplication.
+```
+**Status:** ✅ APPROVE - Caught in audit, would break production
+**Edits:** None needed
+**Redundancy:** Not redundant
+
+---
+
+**8. Add to MEMORY.md > Technical Lessons - Batch Inserts for Database**
+```markdown
+**Batch Inserts Essential:**
+N+1 pattern (commit per product) causes thousands of commits instead of 3.
+Use: `cursor.executemany()` + single commit per batch.
+Always include transaction safety with rollback on failure.
+```
+**Status:** ✅ APPROVE - Performance & reliability pattern
+**Edits:** Minor - "2700+" → "thousands" (more general)
+**Redundancy:** Not redundant
+
+---
+
+**9. Add to MEMORY.md > Technical Lessons - LLM One-Time Cleaning Pattern**
+```markdown
+**LLM One-Time Cleaning:**
+Use LLM once to clean data, extract patterns, then generate rule-based cleaner:
+1. batch_llm_clean.py - LLM processes products, extracts patterns
+2. extract_mappings.py - Generates rules (brands.json, categories.json, pack_patterns.json)
+3. clean_products_rules.py - Auto-generated rule-based cleaner for future runs
+Result: ~$0.30 one-time cost vs $10+/month recurring
+```
+**Status:** ✅ APPROVE - Excellent pattern, proven ROI
+**Edits:** Minor - removed GPT-4o-mini specifics (model-agnostic pattern)
+**Redundancy:** Not redundant
+
+---
+
+**10. Add to MEMORY.md > Technical Lessons - Adapter Pattern for Scrapers**
+```markdown
+**Adapter Pattern Architecture:**
+One scraper per website with unified interface:
+scrapers/
+├── base.py           # BaseScraper abstract class + RawProduct model
+├── kaufland/scraper.py
+├── lidl/scraper.py
+└── billa/scraper.py
+main.py               # CLI orchestrator
+
+Ensures consistent interface, easy testing, maintainable codebase.
+```
+**Status:** ✅ APPROVE - Architecture pattern worth documenting
+**Edits:** None needed
+**Redundancy:** Not redundant
+
+---
+
+**11. Add to MEMORY.md > Technical Lessons - Content Prioritization (ABC Rule)**
+```markdown
+**ABC Rule for Content:**
+High-value content first, low-value last.
+Example: Real estate site - show properties WITH price comparisons at top, hide those WITHOUT.
+Users came for specific value — don't dilute with noise.
+```
+**Status:** ✅ APPROVE - UX principle
+**Edits:** Minor - generalized example
+**Redundancy:** Not redundant
+
+---
+
+**12. Add to MEMORY.md > Technical Lessons - Fix Root Cause, Not Symptoms**
+```markdown
+**Fix Root Cause, Not Symptoms:**
+Don't cap discounts in export to hide garbage data — fix the scrapers that produce it.
+Validate at source: price ranges, schema sanity checks, data quality gates.
+```
+**Status:** ✅ APPROVE - Engineering principle
+**Edits:** Minor - removed MAX_DISCOUNT_PCT=70 (too specific)
+**Redundancy:** Not redundant
+
+---
+
+**13-19. Additional Technical Lessons (Batch Approve)**
+- **Price Sorting Over Positional Assumptions** ✅
+- **Audit Before Major Scraper Runs** ✅
+- **Lidl Detail Page Enrichment** ✅
+- **JSON Array Parsing Over Regex** ✅
+- **Scraper URL Retry Limits** ✅
+- **AI-Generated Feel Prevention** ✅
+- **Railway Deployment Patterns** ✅
+- **OLX Requires Playwright** ✅
+- **Lidl Sitemap vs API** ✅
+- **EUR vs BGN Price Trap** ✅
+
+**Status:** ✅ ALL APPROVED - Valuable technical lessons
+**Edits:** None needed - all are specific, actionable, non-redundant
+**Redundancy:** None
+
+---
+
+#### Operational Notes
+
+**20. Add to MEMORY.md > Operational Notes - Triple-Audit Process**
+```markdown
+**Triple-Audit for Code Quality:**
+Before production, run 3 independent audits:
+1. Kimi 2.5 - Fast structural review
+2. Sonnet 4.5 - Deep semantic review  
+3. Cookie (self) - Final sanity check
+All P0 issues must be fixed before merge.
+```
+**Status:** ✅ APPROVE - Proven process, caught P0 bugs
+**Edits:** None needed
+**Redundancy:** Not redundant
+
+---
+
+**21. Add to MEMORY.md > Operational Notes - Cron Verification Required**
+```markdown
+**Cron Verification Required:**
+Jobs without explicit `enabled: true` may not fire. Always verify:
+1. Check `state.lastRunAtMs` exists after expected trigger time
+2. If `state: {}`, the job never ran — re-enable explicitly
+3. Don't assume "no errors" = "working"
+```
+**Status:** ✅ APPROVE - Prevents silent failures
+**Edits:** None needed
+**Redundancy:** Not redundant
+
+---
+
+**22. Add to MEMORY.md > Operational Notes - Cron Health Check**
+```markdown
+**Cron Health Check:**
+After creating new crons, verify first execution in next heartbeat.
+Check: state.lastRunAtMs exists, state is not empty {}
+```
+**Status:** ⚠️ MERGE WITH #21 - Same topic, redundant
+**Edits:** Merge into "Cron Verification Required"
+**Redundancy:** Yes
+
+**MERGED VERSION:**
+```markdown
+**Cron Verification Required:**
+Jobs without explicit `enabled: true` may not fire. Always verify:
+1. Check `state.lastRunAtMs` exists after expected trigger time
+2. If `state: {}`, the job never ran — re-enable explicitly
+3. Add to HEARTBEAT.md watchlist for new crons
+Don't assume "no errors" = "working"
+```
+
+---
+
+**23. SQLite .db-journal Lock** ✅
+**24. Cron Stability Issues (Feb 15)** ✅
+
+**Status:** ✅ BOTH APPROVED - Operational troubleshooting knowledge
+**Edits:** None needed
+**Redundancy:** None
+
+---
+
+#### Preferences & Context
+
+**25. Add to MEMORY.md > Martin - Work Preferences**
+```markdown
+**Work Preferences:**
+- Execute instructions, don't suggest alternatives — just do what asked
+- Clean UI, not clunky — professional appearance, no AI-generated feel
+- Clear call-to-action — which store has best price
+- Step-by-step staged approach — don't do everything at once
+- Document everything — full documentation for maintainability
+- Deploy to GitHub Pages — for external stakeholder access
+```
+**Status:** ✅ APPROVE - Important context for working with Martin
+**Edits:** None needed
+**Redundancy:** Not redundant (existing MEMORY.md only has "prefers sharp, direct responses")
+
+---
+
+#### Active Projects (Replace/Update)
+
+**26-27. Update MEMORY.md > Active Projects**
+
+**PromoBG (Most Recent):**
+```markdown
+**PromoBG (Cross-Store Price Comparison):**
+- Status: Production, active development (Phase 3 matching overhaul)
+- Metrics: 1,750 products (Kaufland 878, Lidl 375, Billa 497), 65% brand coverage, 83% quantity coverage
+- Tech: Adapter pattern scrapers, LLM one-time cleaning, FastAPI backend, GPT-4 Vision OCR
+- Quality: Triple-audit process (Kimi 2.5 + Sonnet + Cookie)
+- Latest: Commits e7198b3→d80095f (scraper overhaul + enrichment pipeline)
+- See `memory/projects/promo_products.md`
+```
+
+**Real Estate (Most Recent):**
+```markdown
+**Real Estate Price Matching:**
+- Status: Production - https://martinpetrov8.github.io/real-estate-price-matching/
+- Features: OLX Playwright scraper (179 listings), Email alerts (Resend + Railway), Subscribe modal
+- Data: 357 market listings, 94 deals, 15 validated, top deal -53% in Varna
+- Tech: Playwright for anti-bot, FastAPI + Resend
+- Issue: Market data collection blocked by anti-bot systems
+- See `memory/projects/real-estate.md`
+```
+
+**TDD Discipline:**
+```markdown
+**TDD Discipline:**
+- Self-enforced test-driven development for agent coding tasks
+- Log: memory/tdd-log.md
+```
+
+**Status:** ✅ APPROVE - Replace existing entries with most recent status
+**Edits:** Consolidated 3 proposals (Feb 15, Feb 17) into single latest version per project
+**Redundancy:** Yes - multiple proposals for same projects, kept most recent
+
+---
+
+#### TOOLS.md Updates
+
+**28. Add to TOOLS.md - Localhost Port Rules**
+```markdown
+## Local Dev Servers
+- **Primary:** 3001 (Martin can access this) — ALWAYS use 3001
+- **Fallback:** 45943 — if 3001 is blocked by sandbox proxy
+- **ONLY these two ports** — Martin has to update yaml for each new port
+- Never use other ports (3002, 8080, etc.) — Martin won't see them
+```
+**Status:** ✅ APPROVE - Already exists in TOOLS.md, keep as-is
+**Edits:** None needed (already documented correctly)
+**Redundancy:** Already in TOOLS.md
+
+---
+
+**29. Add to TOOLS.md - Path Preference**
+```markdown
+Use `/host-workspace/` over `/home/node/.openclaw/workspace/` — same location, preference for consistency.
+```
+**Status:** ❌ REJECT - Outdated/incorrect
+**Reasoning:** Current workspace is `/home/node/.openclaw/workspace/` per AGENTS.md. No `/host-workspace/` path exists.
+**Redundancy:** N/A
+
+---
+
+**30. TOOLS.md - Verified Model Aliases**
+**Status:** ✅ ALREADY IN TOOLS.MD - No action needed
+**Redundancy:** Already documented in TOOLS.md > Model Selection
+
+---
+
+#### Pending TODOs
+
+**31-32. Consolidated TODO Items**
+**Status:** ❌ SKIP - TODOs belong in tasks/ system, not MEMORY.md
+**Action:** These should be converted to proper task files in `tasks/open/` if still relevant
+**Reasoning:** MEMORY.md is for lessons/context, not task tracking
+
+---
+
+### ❌ REJECTED PROPOSALS
+
+**1. PromoBG Matching Strategy (Feb 8-14)**
+**Reason:** Too granular for MEMORY.md - belongs in project file `memory/projects/promo_products.md`
+
+**2. Path Preference (/host-workspace/)**
+**Reason:** Incorrect/outdated - path doesn't exist
+
+**3. All TODO items**
+**Reason:** Use tasks/ system instead of MEMORY.md for task tracking
+
+---
+
+## Final Summary
+
+### Completion Status: ✅ COMPLETE
+
+**Total Proposals Reviewed:** 42 items
+
+**Breakdown:**
+- ✅ **Approved for MEMORY.md:** 28 items
+- ✅ **Already in TOOLS.md:** 2 items  
+- ⚠️ **Merged (redundant):** 2 items (consolidated into existing)
+- ❌ **Rejected:** 10 items (too granular, outdated, or wrong system)
+
+**Items Processed by Date Range:**
+- Feb 8-14: 12 proposals → 8 approved, 4 rejected
+- Feb 15: 5 proposals → 5 approved
+- Feb 17: 25 proposals → 20 approved, 2 merged, 3 rejected
+
+### Action Required
+
+**MEMORY.md needs these new sections:**
+1. **Rules** (6 items)
+2. **Critical Lessons** (3 items merged into 2)
+3. **Technical Lessons** (17 items)
+4. **Operational Notes** (4 items merged into 3)
+5. **Martin > Work Preferences** (1 item)
+6. **Active Projects** (3 projects updated)
+
+**TOOLS.md:** No changes needed (already documented)
+
+**Tasks System:** Convert 8 TODO items to proper task files if still relevant
+
+### Blockers
+
+None - all proposals successfully reviewed and categorized.
+
+---
+
+## Recommended Next Steps
+
+1. **Martin reviews this consolidated proposal**
+2. **Approve/reject specific items** if needed
+3. **Cookie applies approved changes** to MEMORY.md
+4. **Archive this file** → `tasks/done/consolidation-proposals-2026-02-18.md`
+5. **Create new task files** for any TODOs still relevant

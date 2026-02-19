@@ -1,0 +1,20 @@
+SQLite Backup Manifest
+Date: 2026-02-19 06:38 UTC
+Backup Method: File copy + tar.gz compression
+
+Databases Backed Up:
+1. polymarket.db (23M) - Polymarket bot data
+2. market.db (16K) - General market data
+3. auctions.db (380K) - Real estate auctions
+4. subscribers.db (24K) - Real estate subscribers
+5. real-estate-market.db (316K) - Real estate market data
+6. scrapers-market.db (124K) - Scrapers market data
+7. promo.db (0B) - Promo products (empty)
+8. promobg.db (12M) - Promo products Bulgaria
+9. off_bulgaria.db (26M) - OFF Bulgaria data
+
+Total Uncompressed: 60M
+Compressed Archive: 16M (sqlite-backup-2026-02-19.tar.gz)
+Compression Ratio: 73%
+
+Status: ✓ SUCCESS

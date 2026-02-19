@@ -53,6 +53,12 @@
 1. [ ] Fix 2-hour scan timeout issue
 2. [ ] Verify consensus is executing properly
 
+## Alert Rules (2026-02-19)
+- **ALWAYS notify Martin in Bot Topics 🤖 Telegram channel** when new trading opportunities found
+- Silence only for routine scans with zero actionable opportunities
+- Include: market name, price, direction, edge estimate, thesis (1-liner)
+- Don't bury opportunities in morning briefings only — this channel is primary
+
 ---
 
-*Last updated: 2026-02-14*
+*Last updated: 2026-02-19*

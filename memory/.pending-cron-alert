@@ -1,0 +1,17 @@
+🚨 CRON FAILURE ALERT
+
+Time: 2026-02-19 06:22 UTC
+Issues Found: 16
+
+❌ Jobs with consecutive errors:
+   ❌ Flight Price Check: SOF-BUD June 2026
+   ❌ Nightly Build
+   ❌ Morning Brief (Weekdays)
+   ❌ Memory Archive (100+ lines)
+
+💥 Recent failures:
+   ❌ Flight Price Check: SOF-BUD June 2026 - Last run failed: Error: cron: job execution timed out...
+   ❌ Nightly Build - Last run failed: Error: cron: job execution timed out...
+   ❌ Morning Brief (Weekdays) - Last run failed: Error: cron: job execution timed out...
+
+Run: `python3 scripts/cron-health-check.py` for full report

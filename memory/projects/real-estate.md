@@ -82,3 +82,15 @@ Removed AI-generated feel:
 - Before debugging, check: `git status --short`
 - Never assume local = deployed — check explicitly
 - This applies to ALL projects, not just real-estate
+
+## Pipeline Hardening (2026-02-19)
+**Trigger:** Martin rightfully called out that the pipeline was "completing" even when market scraping failed. Silent failures = unacceptable.
+
+**Changes:**
+1. **market_scraper.py v6** — ScraperResults class tracks per-city per-source success/failure. If ANY source returns <5 listings for ANY city, exit code 1. No partial exports.
+2. **daily_pipeline.sh** — Wrapper enforces all-or-nothing. Each step checked. Exit codes: 0=success, 1=scraper fail, 2=export fail, 3=git fail.
+3. **Cron updated** — Uses pipeline wrapper, alerts Martin on any non-zero exit.
+
+**Test results:** 1483 listings (6 cities, all sources ✓), 513 deals exported, git pushed.
+
+**⚠️ LESSON:** A pipeline is ONLY complete when every step succeeds. Partial = failure. When anything fails, investigate root cause — don't just log "failed" and move on.

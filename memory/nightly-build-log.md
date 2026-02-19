@@ -1,5 +1,36 @@
 # Nightly Build Log
 
+## 2026-02-19
+**Task:** Add alerting for cron failures
+**Outcome:** ✅ Created automated alerting system for cron job failures:
+
+**What was built:**
+1. **Alert wrapper script** (`scripts/cron-alert-wrapper.sh`):
+   - Runs existing health check with --alert flag
+   - Extracts job names and error counts from output
+   - 15-minute cooldown to prevent alert spam
+   - Formats clean alert messages with emoji indicators
+   - Writes alert file for tracking
+
+2. **Cron job** (ID: 7921e403-de50-4b62-9204-ae7bc10eed04):
+   - Runs every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
+   - Uses Kimi model to keep costs low
+   - Delivers to Martin's Telegram on failures only
+   - Silent when all crons healthy (NO_REPLY)
+
+**Alert triggers:**
+- Jobs with consecutive errors
+- Jobs that failed last run
+- Jobs stale (not run in 48h+)
+
+**Safety features:**
+- 15-min cooldown between alerts (prevents spam)
+- Best-effort delivery (won't block gateway)
+- Graceful degradation if script fails
+- Alert file tracking for audit trail
+
+**Next run:** 2026-02-19 06:00 UTC
+
 ## 2026-02-18
 **Task:** Create health check script for all crons
 **Outcome:** ✅ Created `scripts/cron-health-check.py` for monitoring all scheduled jobs:

@@ -28,7 +28,7 @@ Safe improvements I can implement autonomously overnight.
 
 ### Monitoring
 - [x] Create health check script for all crons
-- [ ] Add alerting for cron failures
+- [x] Add alerting for cron failures
 - [ ] Build dashboard of active automations
 
 ---

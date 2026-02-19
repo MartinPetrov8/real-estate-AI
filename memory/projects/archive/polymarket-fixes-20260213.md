@@ -60,7 +60,7 @@ tweet_time = datetime.strptime(created_at, '%a %b %d %H:%M:%S +0000 %Y')
 
 **Fix:** Already present in workspace `.env`:
 ```
-KIMI_API_KEY=sk-7pif4TxCRUqXEJQWqC7zPssQ9ZozxM6tFuL3JM8aBf9pEdMl
+KIMI_API_KEY=<REDACTED>
 ```
 
 ---

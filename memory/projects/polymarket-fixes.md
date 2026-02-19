@@ -3,7 +3,7 @@
 **Date:** 2026-02-10  
 **Status:** All critical fixes applied and synced to workspace
 
-KIMI_API_KEY=sk-7pif4TxCRUqXEJQWqC7zPssQ9ZozxM6tFuL3JM8aBf9pEdMl
+KIMI_API_KEY=<REDACTED>
 ```
 
 ---

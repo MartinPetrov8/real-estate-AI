@@ -1,17 +1,17 @@
 🚨 CRON FAILURE ALERT
 
-Time: 2026-02-19 12:00 UTC
-Issues Found: 16
+Time: 2026-02-19 18:01 UTC
+Issues Found: 20
 
 ❌ Jobs with consecutive errors:
    ❌ Flight Price Check: SOF-BUD June 2026
    ❌ Nightly Build
-   ❌ Morning Brief (Weekdays)
-   ❌ Memory Archive (100+ lines)
+   ❌ Polymarket Hourly Data (every hour)
+   ❌ Polymarket Full Scan + Kimi Consensus (2h)
 
 💥 Recent failures:
    ❌ Flight Price Check: SOF-BUD June 2026 - Last run failed: Error: cron: job execution timed out...
    ❌ Nightly Build - Last run failed: Error: cron: job execution timed out...
-   ❌ Morning Brief (Weekdays) - Last run failed: Error: cron: job execution timed out...
+   ❌ Polymarket Hourly Data (every hour) - Last run failed: model not allowed: openrouter/deepseek/deepseek-chat...
 
 Run: `python3 scripts/cron-health-check.py` for full report

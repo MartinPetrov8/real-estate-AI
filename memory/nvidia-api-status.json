@@ -1,1 +1,1 @@
-{"status": "down", "http_code": "000", "error": "", "checked_at": "2026-02-19T06:38:17Z", "failover_active": true, "prev_status": "healthy"}
+{"status":"healthy","http_code":200,"checked_at":"2026-02-19T08:02:25Z","failover_active":false}

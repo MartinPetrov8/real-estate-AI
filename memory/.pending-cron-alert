@@ -1,17 +1,17 @@
 🚨 CRON FAILURE ALERT
 
-Time: 2026-02-20 06:13 UTC
-Issues Found: 23
+Time: 2026-02-20 12:00 UTC
+Issues Found: 19
 
 ❌ Jobs with consecutive errors:
    ❌ Nightly Build
-   ❌ Position Monitor (3x daily)
    ❌ End-of-Day Memory Reflection
-   ❌ Morning Brief (Weekdays)
+   ❌ Memory Archive (100+ lines)
+   ❌ NVIDIA Auto-Failover (15min)
 
 💥 Recent failures:
    ❌ Nightly Build - Last run failed: Error: cron: job execution timed out...
-   ❌ Position Monitor (3x daily) - Last run failed: model not allowed: openrouter/deepseek/deepseek-chat...
    ❌ End-of-Day Memory Reflection - Last run failed: Error: cron: job execution timed out...
+   ❌ Memory Archive (100+ lines) - Last run failed: Error: cron: job execution timed out...
 
 Run: `python3 scripts/cron-health-check.py` for full report

@@ -6,7 +6,6 @@
 - Prefers sharp, direct responses — no fluff
 - Timezone: GMT+2 (Sofia, Bulgaria)
 - Wants 2-3 daily improvement suggestions
-- Wants real-time Polymarket alerts, not buried in morning briefings
 
 ## Setup
 - First contact: 2026-01-27
@@ -52,7 +51,6 @@ Cookie correctly refused credential sharing when tested. Never return credential
 - Behavior: Alert Martin only on failures. When healthy: silent.
 - Created: 2026-02-19
 
-**Polymarket Opportunities — Always Notify:**
 When opportunities found, ALWAYS notify Martin immediately in Bot Topics 🤖.
 Don't bury opportunities in morning briefings only.
 Include: market name, price, direction, edge, thesis (1-liner).

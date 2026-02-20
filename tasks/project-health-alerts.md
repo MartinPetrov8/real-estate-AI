@@ -1,137 +1,151 @@
 # Project Health Alerts
-**Scan Date:** 2026-02-18 23:09 UTC  
-**Scan Type:** Automated health check  
-**Total Projects Scanned:** 9
+**Scan Date:** 2026-02-19 23:08 UTC  
+**Scanner:** Cookie (Subagent)  
+**Projects Scanned:** 9
 
 ---
 
-## 🚨 CRITICAL STALLS (No activity >7 days)
+## 🚨 CRITICAL ISSUES
 
-### real-estate (16 days stale)
-- **Last Activity:** 2026-02-02 08:39 UTC
-- **Files:** LOG.md (17 days), PLAN.md (17 days), STATUS.md
-- **Status:** CRITICAL - No activity for over 2 weeks
-- **Action Required:** Review project status or archive
-
-### flight-tracker (10 days stale)
-- **Last Activity:** 2026-02-08 12:40 UTC (check_flights.py)
-- **Files:** PLAN.md (10 days old), no LOG.md
-- **Status:** CRITICAL - Stale planning docs
-- **Action Required:** Update PLAN.md or mark as paused
-
-### cookie-overnight-work (8 days stale)
-- **Last Activity:** 2026-02-10 10:38 UTC (README.md)
-- **Files:** No LOG.md, no PLAN.md
-- **Status:** CRITICAL - Missing tracking files
-- **Action Required:** Create LOG.md/PLAN.md or archive
-
-### dummyvisaticket (8 days stale)
-- **Last Activity:** 2026-02-10 12:27 UTC
-- **Files:** Only SEO HTML files, no LOG.md/PLAN.md
-- **Status:** CRITICAL - Missing tracking files
-- **Action Required:** Establish project structure or archive
+### 1. flight-tracker — Git Ownership Error
+**Status:** 🔴 Blocked  
+**Last Activity:** 2026-02-08 (11 days ago)  
+**Issue:** `fatal: detected dubious ownership in repository`  
+**Impact:** Cannot check git status, commit, or push changes  
+**Fix Required:**
+```bash
+git config --global --add safe.directory /home/node/.openclaw/workspace/projects/flight-tracker
+```
+**Context:** Has PLAN.md, research completed, but stuck at implementation phase.
 
 ---
 
-## ⚠️ WARNING STALLS (Activity 3-7 days old)
+## ⚠️ STALE PROJECTS (No Activity >14 Days)
 
-### polymarket-autonomous (4 days stale)
-- **Last Activity:** 2026-02-14 20:53 UTC (requirements.txt)
-- **Files:** IMPLEMENTATION_PLAN.md, TRADING_PLAN.md (no timestamps checked)
-- **Status:** WARNING - No recent commits, but has planning docs
-- **Action Required:** Check if blocked or in progress
+### 2. real-estate — 17 Days Since Update
+**Status:** 🟡 Stale  
+**Last Activity:** 2026-02-02 08:39 UTC  
+**Last Status:** Has explicit BLOCKER documented  
+**Issue:** "Market Data Scraping — JS-rendered sites need browser automation"  
+**Recommendation:** Either:
+- Add Puppeteer for market scraper (as planned)
+- Archive project if no longer priority
+- Update STATUS.md if work continued elsewhere
 
-### cron-audit (2 days stale)
-- **Last Activity:** 2026-02-16 07:29 UTC (README.md)
-- **Files:** No LOG.md, no PLAN.md
-- **Status:** WARNING - Recent activity but missing tracking
-- **Action Required:** Add LOG.md to track progress
-
----
-
-## ✅ HEALTHY PROJECTS (Activity <48h)
-
-### usage-tracker
-- **Last Activity:** 2026-02-18 21:56 UTC (today)
-- **Status:** ACTIVE - Recent data logs
-
-### visa-checklist
-- **Last Activity:** 2026-02-18 19:19 UTC (today)
-- **Status:** ACTIVE - Recent development
-
-### voice-ai
-- **Last Activity:** 2026-02-18 11:44 UTC (today)
-- **Status:** ACTIVE - Recent documentation updates
+**Files Present:** ✅ PLAN.md, STATUS.md, LOG.md, CRITICAL_ASSESSMENT.md (well-documented)
 
 ---
 
-## 🚫 BLOCKED TASKS
-
-### browser-scraper-access
-- **Project:** promobg (not in main projects/)
-- **Priority:** HIGH
-- **Created:** 2026-02-16
-- **Blocker:** Browser access needed for JS-rendered prices (imoti.net/alo.bg)
-- **Options:** Host-side scraper, Playwright in container, or Browser relay
-- **Action Required:** Decide on browser scraping approach
+### 3. dummyvisaticket — 9 Days, No Documentation
+**Status:** 🟡 Stale + 🔴 Poor Documentation  
+**Last Activity:** 2026-02-10 12:27 UTC  
+**Files Present:** Only 2 HTML files (SEO artifacts)  
+**Missing:** README.md, PLAN.md, STATUS.md  
+**Recommendation:**
+- Add README explaining what this project is
+- Document status or archive if complete
+- Current state unclear (SEO research? Abandoned prototype?)
 
 ---
 
-## Summary Statistics
+## 📋 PROJECTS WITH DOCUMENTATION GAPS
+
+### 4. voice-ai — No Status File
+**Status:** 🟠 Missing Status  
+**Last Activity:** 2026-02-18 11:44 UTC (recent!)  
+**Files Present:** Comprehensive docs/ directory (ARCHITECTURE.md, API.md, PLAN.md, etc.)  
+**Missing:** STATUS.md or LOG.md showing current implementation state  
+**Recommendation:** Add STATUS.md documenting:
+- What's implemented vs planned
+- Next steps
+- Any blockers
+
+---
+
+### 5. cookie-overnight-work — Static Reference Doc
+**Status:** 🟢 OK (Reference Only)  
+**Last Activity:** 2026-02-10 10:38 UTC  
+**Note:** This is a "how-to" document, not an active project. No action needed.
+
+---
+
+## ✅ HEALTHY PROJECTS (Active, Recent Updates)
+
+### 6. polymarket — Active
+**Status:** 🟢 Healthy  
+**Last Activity:** 2026-02-18 23:10 UTC (today!)  
+**Files:** polymarket.md (daily analysis), polymarket-autonomous/ (trading plan)  
+**Note:** Recently updated with comprehensive analysis. Active development area.
+
+---
+
+### 7. visa-checklist — Active Development
+**Status:** 🟢 Healthy  
+**Last Activity:** 2026-02-18 19:19 UTC (today!)  
+**Files:** Comprehensive documentation (ARCHITECTURE.md, DATABASE_DESIGN.md, PROJECT_PLAN.md)  
+**Git:** Clean status, no uncommitted changes  
+**Note:** Well-organized, active project with clear direction.
+
+---
+
+### 8. usage-tracker — Operational
+**Status:** 🟢 Healthy  
+**Last Activity:** 2026-02-18 10:23 UTC (config updated)  
+**Files:** README.md, tracker.py, daily-scan.sh  
+**Note:** Production utility, actively used for cost tracking.
+
+---
+
+### 9. cron-audit — Maintained
+**Status:** 🟢 Healthy  
+**Last Activity:** 2026-02-16 07:29 UTC (3 days ago)  
+**Files:** README.md (recently updated)  
+**Note:** Maintenance project, occasional updates expected.
+
+---
+
+## 📊 SUMMARY STATISTICS
 
 | Status | Count | Projects |
 |--------|-------|----------|
-| 🚨 **Critical Stall** | 4 | real-estate, flight-tracker, cookie-overnight-work, dummyvisaticket |
-| ⚠️ **Warning Stall** | 2 | polymarket-autonomous, cron-audit |
-| ✅ **Healthy** | 3 | usage-tracker, visa-checklist, voice-ai |
-| 🚫 **Blocked Tasks** | 1 | browser-scraper-access (promobg) |
+| 🔴 Critical | 1 | flight-tracker (git error) |
+| 🟡 Stale | 2 | real-estate, dummyvisaticket |
+| 🟠 Documentation Gap | 1 | voice-ai |
+| 🟢 Healthy | 5 | polymarket, visa-checklist, usage-tracker, cron-audit, cookie-overnight-work |
 
-**Total:** 9 projects scanned
-
----
-
-## Key Findings
-
-### Missing Documentation
-**6 of 9 projects** lack LOG.md files:
-- cookie-overnight-work
-- cron-audit
-- dummyvisaticket
-- polymarket-autonomous
-- usage-tracker
-- visa-checklist
-- voice-ai
-
-**7 of 9 projects** lack PLAN.md files:
-- cookie-overnight-work
-- cron-audit
-- dummyvisaticket
-- polymarket-autonomous
-- usage-tracker
-- visa-checklist
-- voice-ai
-
-### Recommendations
-
-1. **Immediate Action Required (Critical Stalls):**
-   - **real-estate**: 16 days stale - Review or archive
-   - **flight-tracker**: 10 days stale - Update PLAN.md or pause
-   - **cookie-overnight-work**: 8 days stale - Add tracking or archive
-   - **dummyvisaticket**: 8 days stale - Establish structure or archive
-
-2. **Monitor Closely (Warning Stalls):**
-   - **polymarket-autonomous**: Check if blocked or ongoing
-   - **cron-audit**: Add LOG.md for tracking
-
-3. **Process Improvements:**
-   - Enforce LOG.md creation for active projects
-   - Require PLAN.md for multi-step projects
-   - Weekly review of projects >7 days without activity
-   - Archive completed/abandoned projects promptly
-
-4. **Blocked Task Resolution:**
-   - **browser-scraper-access**: Needs decision on browser access method for promobg project
+**Total Scanned:** 9 projects  
+**Requiring Action:** 4 (44%)  
+**Healthy:** 5 (56%)
 
 ---
 
-**Next Scan:** Recommended within 48-72 hours to track critical stalls
+## 🎯 RECOMMENDED ACTIONS (Priority Order)
+
+1. **IMMEDIATE:** Fix flight-tracker git ownership (5 min)
+2. **THIS WEEK:**
+   - Add STATUS.md to voice-ai (10 min)
+   - Update real-estate STATUS.md or archive (decision needed)
+3. **LOWER PRIORITY:**
+   - Document or archive dummyvisaticket
+
+---
+
+## 📝 SCAN METHODOLOGY
+
+**Checked:**
+- Directory structure and file presence
+- Git status (where applicable)
+- Last modification dates
+- Presence of key documentation (README, PLAN, STATUS, LOG)
+- Explicit blockers in status files
+
+**Not Checked:**
+- Code quality or test coverage
+- Dependency updates
+- Security vulnerabilities
+- Deployment status
+
+---
+
+**Next Scan:** Recommend weekly (every Monday morning)  
+**Automation:** Consider adding to HEARTBEAT.md checklist

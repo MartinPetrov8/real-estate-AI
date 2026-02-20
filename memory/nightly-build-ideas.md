@@ -29,7 +29,16 @@ Safe improvements I can implement autonomously overnight.
 ### Monitoring
 - [x] Create health check script for all crons
 - [x] Add alerting for cron failures
-- [ ] Build dashboard of active automations
+- [x] Build dashboard of active automations
+
+### Documentation
+- [ ] Add inline comments to complex automation scripts
+
+### Code Quality
+- [ ] Standardize error messages across all scripts
+
+### Memory Organization
+- [ ] Create monthly archive folders for old daily files
 
 ---
 *Add new ideas here. Nightly Build cron picks one and implements it.*

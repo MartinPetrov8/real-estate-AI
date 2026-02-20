@@ -987,3 +987,26 @@ None - all proposals successfully reviewed and categorized.
 3. **Cookie applies approved changes** to MEMORY.md
 4. **Archive this file** → `tasks/done/consolidation-proposals-2026-02-18.md`
 5. **Create new task files** for any TODOs still relevant
+
+---
+
+## Proposals for 2026-02-19 (Week of Feb 13-19)
+
+**Status:** New proposals available in separate file: `tasks/consolidation-proposals-feb19.md`
+
+**Summary:**
+- Scanned: 7 daily files (Feb 13-19)
+- Tagged items: 53 total ([decision]: 18, [lesson]: 25, [todo]: 8, [preference]: 2)
+- New proposals: 11 items (4 from Feb 19, 7 missing from Feb 13-18)
+- Already covered: 42 items (in existing proposals above)
+
+**Key New Items:**
+- 🚨 Never treat partial pipeline runs as success (Feb 19)
+- Automated cron failure alerting system (Feb 19)
+- Polymarket alert protocol (Feb 19)
+- Google OAuth - own client only (Feb 18 security decision)
+- NVIDIA Kimi K2.5 free tier (Feb 18 cost optimization)
+- Silent failure monitoring failure (Feb 18 critical lesson)
+
+**See:** `tasks/consolidation-proposals-feb19.md` for full details and reasoning.
+

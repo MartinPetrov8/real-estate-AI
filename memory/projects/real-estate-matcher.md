@@ -53,3 +53,6 @@ python scrapers/market_scraper.py
 # View bargains
 sqlite3 data/auctions.db "SELECT * FROM comparisons WHERE bargain_score > 50 ORDER BY bargain_score DESC"
 ```
+
+## Update 2026-02-20
+- Bootstrapped new project and launched overnight all-agency scrape.

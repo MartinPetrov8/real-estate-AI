@@ -1,17 +1,17 @@
 🚨 CRON FAILURE ALERT
 
-Time: 2026-02-20 00:00 UTC
-Issues Found: 26
+Time: 2026-02-20 06:13 UTC
+Issues Found: 23
 
 ❌ Jobs with consecutive errors:
-   ❌ Flight Price Check: SOF-BUD June 2026
    ❌ Nightly Build
    ❌ Position Monitor (3x daily)
    ❌ End-of-Day Memory Reflection
+   ❌ Morning Brief (Weekdays)
 
 💥 Recent failures:
-   ❌ Flight Price Check: SOF-BUD June 2026 - Last run failed: Error: cron: job execution timed out...
    ❌ Nightly Build - Last run failed: Error: cron: job execution timed out...
    ❌ Position Monitor (3x daily) - Last run failed: model not allowed: openrouter/deepseek/deepseek-chat...
+   ❌ End-of-Day Memory Reflection - Last run failed: Error: cron: job execution timed out...
 
 Run: `python3 scripts/cron-health-check.py` for full report

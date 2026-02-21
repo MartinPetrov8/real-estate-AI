@@ -32,7 +32,7 @@ Safe improvements I can implement autonomously overnight.
 - [x] Build dashboard of active automations
 
 ### Documentation
-- [ ] Add inline comments to complex automation scripts
+- [x] Add inline comments to complex automation scripts
 
 ### Code Quality
 - [ ] Standardize error messages across all scripts
